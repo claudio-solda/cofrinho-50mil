@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cofrinho 50 mil</title>
+<meta name="claude:search" content="Cofrinho digital do desafio de juntar R$ 50.000. Toque em um valor guardado e ele fica verde; o app soma o que já foi guardado e o que falta.">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#e8d3ae;--card:#fffdf8;--ink:#231a14;--frame:#35251b;--ok:#15803d;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1510;--card:#2d221a;--ink:#f6ead8;--frame:#0f0a07}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1510;--card:#2d221a;--ink:#f6ead8;--frame:#0f0a07}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--frame);color:#fff;border-radius:14px;padding:12px 14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+h1{margin:0 0 6px;font-size:1.15rem;text-align:center}
+.t{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.t b{display:block;font-size:1.3rem}.t div+div{text-align:right}
+progress{width:100%;height:12px;margin-top:8px;accent-color:#f0b429}
+#g{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+#g button{font:700 1.05rem system-ui,sans-serif;min-height:48px;padding:0;background:var(--card);color:var(--ink);border:2px solid var(--frame);border-radius:8px;cursor:pointer}
+#g button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+p{text-align:center;font-size:.9rem}
+</style></head><body><main>
+<header><h1>💰 Desafio dos R$ 50.000 💰</h1>
+<div class="t"><div>Guardado<b id="s"></b></div><div>Falta<b id="f"></b></div></div>
+<progress id="p" max="50000" value="0" aria-label="Progresso"></progress></header>
+<div id="g"></div>
+<p id="m">Toque no valor que você guardou. Se errar, toque de novo.</p>
+</main><script>
+const q={20:40,40:40,50:120,100:100,150:40,200:128},v=[];
+for(const k in q)for(let i=0;i<q[k];i++)v.push(+k);
+let r=7;for(let i=v.length-1;i>0;i--){r=(r*48271)%2147483647;const j=r%(i+1);[v[i],v[j]]=[v[j],v[i]]}
+const K='cofrinho50mil';let on=new Set();
+try{on=new Set(JSON.parse(localStorage.getItem(K))||[])}catch(e){}
+const $=id=>document.getElementById(id),R=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+function tot(){let s=0;on.forEach(i=>s+=v[i]||0);$('s').textContent=R(s);$('f').textContent=R(50000-s);$('p').value=s;if(s===50000)$('m').textContent='Parabéns! Você juntou R$ 50.000!'}
+v.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',on.has(i));
+b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));tot();
+try{localStorage.setItem(K,JSON.stringify([...on]))}catch(e){$('m').textContent='Atenção: este aparelho não está salvando as marcações.'}};
+$('g').appendChild(b)});tot();
+</script></body></html>
